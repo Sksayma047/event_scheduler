@@ -1,0 +1,36 @@
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Django / local config
+db.sqlite3
+local_settings.py
+
+# Build / packaging
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+
+# Static / media collected files
+staticfiles/
+media/
+
+# IDE / editor files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
