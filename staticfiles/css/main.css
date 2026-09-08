@@ -1,0 +1,40 @@
+/* ============================================================
+   Event Scheduler — Fixed Viewport / No Vertical Scroll
+   ============================================================ */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;   /* Disable page scrolling */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+main {
+  flex: 1;
+  overflow: hidden;   /* Prevent main content scroll */
+}
+
+/* Navbar brand */
+.navbar-brand { letter-spacing: -.3px; }
+
+/* Card polish */
+.card { border-radius: .625rem; }
+.card-header:first-child { border-radius: .625rem .625rem 0 0; }
+
+/* Table row hover */
+.table-hover > tbody > tr:hover { background-color: rgba(13,110,253,.04); }
+
+/* Letter spacing utility */
+.ls-1 { letter-spacing: .05em; }
+
+/* Auth cards feel lighter */
+.auth-card { max-width: 440px; }
+
+/* Badge subtle variants for Bootstrap 5.2- fallback */
+.bg-primary-subtle { background-color: #cfe2ff !important; }
+.text-primary-emphasis { color: #052c65 !important; }

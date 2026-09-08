@@ -25,7 +25,6 @@ build/
 *.log
 
 # Static / media collected files
-staticfiles/
 media/
 
 # IDE / editor files
