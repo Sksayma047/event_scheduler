@@ -4,6 +4,7 @@ Django settings for event_scheduler project.
 
 import os
 from pathlib import Path
+from urllib.parse import urlparse
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -11,7 +12,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # ── Security ──────────────────────────────────────────────────────────────────
-SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-insecure-key-change-me')
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-event-scheduler-prod-key-2026')
 DEBUG      = os.environ.get('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = ['*']
 CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app', 'https://*.now.sh']
@@ -59,32 +60,24 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'event_scheduler.wsgi.application'
 
-# ── Database ──────────────────────────────────────────────────────────────────
-try:
-    import dj_database_url
-    has_dj_db = True
-except ImportError:
-    has_dj_db = False
+# ── Database (Neon Cloud PostgreSQL) ──────────────────────────────────────────
+DEFAULT_DB_URL = 'postgresql://neondb_owner:npg_xkRDlFbGE3H1@ep-nameless-bird-ay2fe4az-pooler.c-5.us-east-2.aws.neon.tech/neondb?sslmode=require'
+db_url = os.environ.get('DATABASE_URL') or DEFAULT_DB_URL
+parsed = urlparse(db_url)
 
-if has_dj_db and os.environ.get('DATABASE_URL'):
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=os.environ.get('DATABASE_URL'),
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
+DATABASES = {
+    'default': {
+        'ENGINE':   'django.db.backends.postgresql',
+        'NAME':     parsed.path.lstrip('/'),
+        'USER':     parsed.username,
+        'PASSWORD': parsed.password,
+        'HOST':     parsed.hostname,
+        'PORT':     str(parsed.port or 5432),
+        'OPTIONS': {
+            'sslmode': 'require',
+        },
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE':   'django.db.backends.postgresql',
-            'NAME':     os.environ.get('DB_NAME',     'event_scheduler_db'),
-            'USER':     os.environ.get('DB_USER',     'postgres'),
-            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-            'HOST':     os.environ.get('DB_HOST',     'localhost'),
-            'PORT':     os.environ.get('DB_PORT',     '5432'),
-        }
-    }
+}
 
 # ── Auth ──────────────────────────────────────────────────────────────────────
 AUTH_PASSWORD_VALIDATORS = [
